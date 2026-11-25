@@ -138,3 +138,6 @@ fi
 if [ -n "${ZSH_DEBUGRC+1}" ]; then
     zprof
 fi
+
+# Added by Antigravity IDE
+export PATH="/Users/abuadan/.antigravity-ide/antigravity-ide/bin:$PATH"

@@ -18,7 +18,7 @@ title "Configuring terminfo"
 title "$DOTFILES"
 
 info "adding tmux.terminfo"
-tic -x "$DOTFILES/config/.config/resources/tmux.terminfo"
+tic -x "$DOTFILES/config/.config/resources/tmux.terminfo" || error "tic failed for tmux.terminfo"
 
 info "adding xterm-256color-italic.terminfo"
-tic -x "$DOTFILES/config/.config/resources/xterm-256color-italic.terminfo"
+tic -x "$DOTFILES/config/.config/resources/xterm-256color-italic.terminfo" || error "tic failed for xterm-256color-italic.terminfo"

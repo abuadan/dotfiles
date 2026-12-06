@@ -1,4 +1,4 @@
-#!/bin/env bash
+#!/usr/bin/env bash
 
 set +ex
 
@@ -12,7 +12,8 @@ if test "$(command -v fzf)"; then
 	info "fzf installed, checking for fzf-git"
 	if ! [ -f "${XDG_DATA_HOME:-$HOME/.local/share}"/fzf/fzf-git.sh ]; then
 		info "Cloning fzf git."
-		git clone https://github.com/junegunn/fzf-git.sh.git "${XDG_DATA_HOME:-$HOME/.local/share}"/fzf/
+		git clone https://github.com/junegunn/fzf-git.sh.git "${XDG_DATA_HOME:-$HOME/.local/share}"/fzf/ ||
+			error "Cloning fzf-git.sh failed"
 	fi
 	echo -e
 	success "Done."

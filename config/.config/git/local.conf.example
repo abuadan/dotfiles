@@ -1,0 +1,28 @@
+# Per-machine git identity and signing. Not tracked: copy to ~/.local/share/git/config
+#   mkdir -p ~/.local/share/git && cp ~/.config/git/local.conf.example ~/.local/share/git/config
+# then keep ONE of the signing blocks below and fill in the placeholders.
+# (~/.config/git/config includes that file; git silently skips it if it's missing.)
+
+[user]
+    name = Abu Adan
+    email = YOUR_EMAIL
+
+[commit]
+    gpgsign = true
+
+[tag]
+    gpgsign = true
+
+# --- Personal laptop: GPG --------------------------------------------------------
+[user]
+    signingkey = YOUR_GPG_KEY_ID
+[gpg]
+    program = /opt/homebrew/bin/gpg
+
+# --- Work laptop: 1Password SSH signing (replace the GPG block above) -------------
+# [user]
+#     signingkey = ssh-ed25519 AAAA...your-public-key
+# [gpg]
+#     format = ssh
+# [gpg "ssh"]
+#     program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign

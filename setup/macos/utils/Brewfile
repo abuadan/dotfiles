@@ -1,5 +1,4 @@
 # Bundle
-tap "homebrew/bundle"
 
 # Packages
 brew "bat"

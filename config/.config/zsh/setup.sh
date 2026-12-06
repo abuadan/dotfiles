@@ -33,7 +33,7 @@ echo "Settings up TPM for TMUX"
 TPM_DIR="$DOTFILES/config/.config/tmux/plugins/tpm"
 if ! [[ -d "$TPM_DIR" ]]; then
 	echo "Cloning tpm"
-	git clone https://github.com/tmux-plugins/tpm "$TPM_DIR"
+	git clone https://github.com/tmux-plugins/tpm "$TPM_DIR" || exit 1
 else
 	echo "TPM already installed"
 fi

@@ -96,5 +96,10 @@ Darwin) darwin_setup ;;
 Linux) linux_setup ;;
 esac
 
+# Git identity/signing is per machine and deliberately not in the repo.
+if ! git config --global user.email >/dev/null 2>&1; then
+	warning "No git user.email configured. Copy config/.config/git/local.conf.example to ~/.local/share/git/config and fill it in."
+fi
+
 echo -e
 success "Done. Open a new shell (and restart tmux, if running) to pick up the changes."

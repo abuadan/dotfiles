@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-
-dir=$(
-	zoxide query -l |
-		fzf --height 40% --layout reverse --info inline \
-			--tac --no-sort --query "$*"
-) && cd "$dir" || exit
-
-# vim ft=sh

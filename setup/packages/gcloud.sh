@@ -1,4 +1,4 @@
-#!/bin/env bash
+#!/usr/bin/env bash
 
 set +ex
 
@@ -14,11 +14,9 @@ DIR=$(dirname "$SCRIPT")
 
 if [[ "$(uname)" == "Darwin" ]]; then
 	info "Downloading and install gcloud cli."
-	if [[ -d "${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation ]]; then
-		mkdir "${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation
-		touch "${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation/install.sh
-	fi
-	curl https://sdk.cloud.google.com >"${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation/install.sh
+	mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation
+	curl -fsSL https://sdk.cloud.google.com >"${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation/install.sh ||
+		error "Downloading the gcloud installer failed"
 	bash "${XDG_DATA_HOME:-$HOME/.local/share}"/gcloud_installation/install.sh --disable-prompts --install-dir="${XDG_DATA_HOME:-$HOME/.local/share}"
 fi
 

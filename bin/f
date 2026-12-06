@@ -5,13 +5,16 @@ f() {
 	# https://stackoverflow.com/a/46726373/9157799
 	if [ -p /dev/stdin ]; then # if data was piped
 		stdin=$(</dev/stdin)
-		echo "$stdin" | fzf "$@" | xclip
-		fzo="$(xclip -o)"
+		fzo=$(echo "$stdin" | fzf "$@")
 	else
 		fzo=$(fzf "$@")
 	fi
 	if [ "$fzo" != "" ]; then
-		echo -n "$fzo" | xclip -se c
+		if command -v pbcopy >/dev/null 2>&1; then
+			echo -n "$fzo" | pbcopy
+		else
+			echo -n "$fzo" | xclip -selection clipboard
+		fi
 		echo "$fzo"
 	fi
 }

@@ -90,7 +90,7 @@ source ${ZIM_HOME}/init.zsh
 export GPG_TTY="$(tty)"
 
 #You may need to manually set your language environment
-# (Locale is set in shell/login/001-system-export.sh; LC_ALL there wins over any LANG set here.)
+# (Locale is set in shell/login/001-system-export.sh via LANG.)
 
 # Load shared shell -----------------------------------------------------------
 if [ -d $HOME/.config/shell/sh ]; then
@@ -106,10 +106,6 @@ if [[ -d $HOME/.config/shell/zsh ]]; then
     done
 fi
 
-
-# Source zsh specific configuration
-# Need to resource zsh config for them to take effect.
-source "${XDG_CONFIG_HOME:-$HOME/.config}/shell/sh/004-aliases.sh"
 
 # Source local profiles -------------------------------------------------------
 [[ -f $HOME/.local/share/zsh/zshrc ]] && . $HOME/.local/share/zsh/zshrc
@@ -139,5 +135,5 @@ if [ -n "${ZSH_DEBUGRC+1}" ]; then
     zprof
 fi
 
-# Added by Antigravity IDE
-export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"
+# Added by Antigravity IDE (guarded so nested shells don't duplicate it)
+[[ ":$PATH:" == *":$HOME/.antigravity-ide/antigravity-ide/bin:"* ]] || export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"

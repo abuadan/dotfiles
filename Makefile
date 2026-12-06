@@ -15,9 +15,12 @@ syntax:
 	@for f in $(ZSH_FILES); do zsh -n "$$f" || exit 1; done
 	@echo "syntax ok"
 
-# Errors only: the repo still has style-level warnings (SC2155, unused vars) that we
-# haven't cleaned up yet, so gating on them would just make this always fail.
+# Install/bootstrap scripts are gated on warnings. Everything else is errors only: bin/ and
+# the shell config still have style-level warnings (SC2155, alias vars read indirectly).
+STRICT_FILES := install.sh $(wildcard setup/*/*.sh) setup/macos/brew setup/macos/settings
+
 shellcheck:
 	@command -v shellcheck >/dev/null || { echo "shellcheck not installed"; exit 1; }
-	@shellcheck -S error $(filter-out setup/packages/go.sh,$(BASH_FILES))
+	@shellcheck -S error $(BASH_FILES)
+	@shellcheck -S warning $(STRICT_FILES)
 	@echo "shellcheck ok"

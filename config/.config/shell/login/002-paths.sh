@@ -22,13 +22,6 @@ function main() {
 	local system_path="$PATH"
 	PATH=
 
-	# if local_bin is defined then add all folders to path
-	[[ -d $LOCAL_BIN ]] && {
-		for dir in "$LOCAL_BIN/*" "$LOCAL_BIN"; do
-			[[ -d "$dir" ]] && prepend_path "$dir"
-		done
-	}
-
 	# Make plain `java` match JAVA_HOME (JDK 21, set in 001-system-export.sh). Platform needs
 	# 21 to run Gradle; the unversioned Homebrew `openjdk` formula is the latest JDK (27).
 	[[ -d "$JAVA_HOME/bin" ]] && prepend_path "$JAVA_HOME/bin"
@@ -39,7 +32,6 @@ function main() {
 	# Machine/work-specific scripts that are deliberately not tracked in dotfiles
 	append_path "$HOME/.local/bin"
 	append_path "$XDG_DATA_HOME/cargo/bin"
-	append_path "$XDG_DATA_HOME/.cargo/bin"
 	# this is a bit annoying since brew is not in the path yet
 	# so we need to use full path
 	append_path "/opt/homebrew/bin"

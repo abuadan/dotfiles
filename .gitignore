@@ -4,9 +4,6 @@ startlog*
 # We want to keep these folders empty since
 # they will be created during the install process
 
-# nvm
-/config/.config/nvm/*
-!/config/.config/nvm/.gitkeep
 
 # thefuck
 /config/.config/thefuck/*

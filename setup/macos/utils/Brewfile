@@ -27,7 +27,6 @@ brew "zstd"
 brew "neofetch"
 brew "neovim", args: ["HEAD"]
 brew "node"
-brew "nvm"
 brew "openjdk@21" # shell/login expects openjdk@21 for JAVA_HOME
 brew "pyenv"
 brew "pyenv-virtualenv"

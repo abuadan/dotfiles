@@ -14,18 +14,8 @@ for f in .bash_profile .bashrc .profile .zshenv; do
 	ln -sf "$DOTFILES/config/$f" "$HOME/$f"
 done
 
-echo "Linking zsh files"
-for f in .zlogin .zlogout .zprofile .zshrc; do
-	backup "$HOME/$f"
-	ln -sf "$DOTFILES/config/.config/zsh/$f" "$HOME/$f"
-done
-
-# Load shared shell -----------------------------------------------------------
-if [[ -d "${XDG_CONFIG_HOME:-$HOME/.config}/shell/sh" ]]; then
-	for rc in "${XDG_CONFIG_HOME:-$HOME/.config}"/shell/sh/*.sh; do
-		source "$rc"
-	done
-fi
+# The zsh files themselves (.zshrc, .zprofile, .zlogout) are not linked into $HOME:
+# ~/.zshenv sets ZDOTDIR=~/.config/zsh, so zsh reads them from there.
 
 echo "Settings up TPM for TMUX"
 # Clone into the repo, not ~/.config/tmux: install.sh later replaces ~/.config/tmux with a

@@ -1,5 +1,8 @@
 #!/usr/bin/env bash
 
+# Prepend to PATH only once, so nested shells and tmux panes don't accumulate duplicates.
+_path_prepend() { case ":$PATH:" in *":$1:"*) ;; *) PATH="$1:$PATH" ;; esac; }
+
 # repo config path defineds
 export REPO_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/repo"
 export REPO_LOCAL_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/repo"
@@ -24,16 +27,14 @@ export PYENV_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/pyenv"
 # export GOROOT=/usr/local/go
 # export GOPATH="$(brew --prefix)/bin/go"
 # Homebrew's go finds its own GOROOT; only add the default GOPATH bin (go install targets).
-export PATH="$HOME/go/bin:$PATH"
+_path_prepend "$HOME/go/bin"
 # export PATH=$PATH:$GOROOT/bin
 
 export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/ripgrep/.ripgreprc"
 
 # Javascript nonsense
-# export NVM_DIR="$([ -z "${{XDG_CONFIG_HOME:-$HOME/.config}:-$HOME/.config/}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
 export VOLTA_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/volta"
-export PATH="$VOLTA_HOME/bin:$PATH"
+_path_prepend "$VOLTA_HOME/bin"
 
 # Rust Cargo
 export CARGO_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/cargo"
@@ -44,4 +45,7 @@ export CLAUDE_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/.claude/"
 # Added by Antigravity
 export GEMINI_CONFIG_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/.gemini"
 
-export PATH="$HOME/.antigravity/antigravity/bin:$PATH"
+_path_prepend "$HOME/.antigravity/antigravity/bin"
+
+export PATH
+unset -f _path_prepend

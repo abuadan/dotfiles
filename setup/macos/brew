@@ -13,6 +13,10 @@ info "checking if brew binary is present."
 if test ! "$(command -v brew)"; then
 	warning "brew binary not found, installing brew;"
 	NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+	# A fresh install isn't on PATH yet in this shell.
+	for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+		[ -x "$b" ] && eval "$("$b" shellenv)" && break
+	done
 fi
 
 info "brew installed, setting up packages and casks"

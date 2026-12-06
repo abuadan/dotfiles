@@ -140,4 +140,4 @@ if [ -n "${ZSH_DEBUGRC+1}" ]; then
 fi
 
 # Added by Antigravity IDE
-export PATH="/Users/abuadan/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$HOME/.antigravity-ide/antigravity-ide/bin:$PATH"

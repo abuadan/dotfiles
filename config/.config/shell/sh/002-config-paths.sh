@@ -2,7 +2,7 @@
 
 # repo config path defineds
 export REPO_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/repo"
-export REPO_LOCAL_PATH="${XDG_DATA_HOME:-$HOME/.config}/share/repo"
+export REPO_LOCAL_PATH="${XDG_DATA_HOME:-$HOME/.local/share}/repo"
 
 # Move vim into $HOME/.config/vim
 # export VIMINIT='let $MYVIMRC="${XDG_CONFIG_HOME:-$HOME/.config}/vim/vimrc" | source $MYVIMRC'
@@ -16,7 +16,6 @@ export STARSHIP_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml
 export PYENV_ROOT="${XDG_DATA_HOME:-$HOME/.local/share}/pyenv"
 
 ################## GO ###################
-export GOROOT='/usr/local/go'
 # export GOPTAH="${XDG_CONFIG_HOME:-$HOME/.config}"/go
 # export GOCACHE="${XDG_CACHE_HOME:-$HOME/.cache}"/go-build
 # export GOMODCACHE="${XDG_CACHE_HOME:-$HOME/.cache}"/go/pkg/mod
@@ -24,19 +23,20 @@ export GOROOT='/usr/local/go'
 # export GOBIN="${HOMEBREW_PREFIX:-/opt/homebrew/}"/bin/go
 # export GOROOT=/usr/local/go
 # export GOPATH="$(brew --prefix)/bin/go"
-export PATH=$GOPATH/bin:$GOROOT/bin:$PATH
+# Homebrew's go finds its own GOROOT; only add the default GOPATH bin (go install targets).
+export PATH="$HOME/go/bin:$PATH"
 # export PATH=$PATH:$GOROOT/bin
 
 export RIPGREP_CONFIG_PATH="${XDG_CONFIG_HOME:-$HOME/.config}/ripgrep/.ripgreprc"
 
 # Javascript nonsense
 # export NVM_DIR="$([ -z "${{XDG_CONFIG_HOME:-$HOME/.config}:-$HOME/.config/}" ] && printf %s "${HOME}/.nvm" || printf %s "${XDG_CONFIG_HOME}/nvm")"
-export NVIM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
+export NVM_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/nvm"
 export VOLTA_HOME="${XDG_CONFIG_HOME:-$HOME/.config}/volta"
 export PATH="$VOLTA_HOME/bin:$PATH"
 
 # Rust Cargo
-export CARGO_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/cargo/"
+export CARGO_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/cargo"
 
 # LLMs and coding agent exports
 export CLAUDE_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/.claude/"

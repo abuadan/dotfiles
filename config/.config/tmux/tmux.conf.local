@@ -547,6 +547,7 @@ set-option -g automatic-rename-format '#{b:pane_current_path}'
 # Claude code stuff
 set -s extended-keys on
 set -as terminal-features 'xterm*:extkeys'
+set -as terminal-features 'xterm-kitty:extkeys'
 # # /!\ do not remove the following line
 # EOF
 #

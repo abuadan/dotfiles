@@ -29,7 +29,7 @@ brew "neofetch"
 brew "neovim", args: ["HEAD"]
 brew "node"
 brew "nvm"
-brew "openjdk"
+brew "openjdk@21" # shell/login expects openjdk@21 for JAVA_HOME
 brew "pyenv"
 brew "pyenv-virtualenv"
 brew "pygments"
@@ -59,16 +59,13 @@ brew "xh"
 brew "kondo"
 brew "rnr"
 brew "golang"
+brew "starship" # prompt, see zsh/.zshrc
+brew "git-lfs" # git config sets filter.lfs.required
 brew "direnv"
 brew "ast-grep"
 
 
 # fonts
-brew "font-3270-nerd-font"
-brew "font-fira-code-nerd-font"
-brew "font-roboto-mono-nerd-font"
-brew "font-symbols-only-nerd-font"
-brew "font-cascadia-code"
 
 
 cask "xcodes"
@@ -78,6 +75,7 @@ cask "google-cloud-sdk"
 
 # Terminals
 cask "kitty"
+cask "ghostty"
 cask "wezterm"
 cask "alacritty"
 
@@ -90,4 +88,8 @@ cask "font-cascadia-mono"
 cask "font-fira-code"
 cask "font-jetbrains-mono"
 cask "font-symbols-only-nerd-font"
+cask "font-fira-code-nerd-font"
+cask "font-roboto-mono-nerd-font"
+cask "font-cascadia-code"
+cask "font-jetbrains-mono-nerd-font" # ghostty font-codepoint-map
 

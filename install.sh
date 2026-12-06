@@ -9,6 +9,10 @@ DIR=$(dirname "$SCRIPT")
 . "$DIR/setup/utils/dotfiles_home.sh" --source-only
 . "$DIR/setup/utils/backup.sh" --source-only
 
+# The shell config sets this at login, but install.sh may run before that exists.
+export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
+mkdir -p "$XDG_DATA_HOME"
+
 # Opt-in extras: neither needs credentials to run, but both are unattended
 # downloads a fresh install shouldn't be forced to pay for by default.
 WITH_GCLOUD=false
@@ -39,7 +43,7 @@ optional() {
 }
 
 info "Need to update recursive git submodules"
-git submodule update --init --recursive
+git -C "$DIR" submodule update --init --recursive
 
 # Steps genuinely shared between macOS and Linux: shell setup, per-app config
 # symlinking, and package installs that aren't platform-specific package managers.
@@ -57,12 +61,12 @@ common_setup() {
 	for entry in "$DIR"/config/.config/*; do
 		name="$(basename "$entry")"
 		backup "$HOME/.config/$name"
-		ln -sf "$entry" "$HOME/.config/$name"
+		ln -sfn "$entry" "$HOME/.config/$name"
 	done
 
 	info "Link bin folder to $XDG_DATA_HOME/sbin"
 	backup "$XDG_DATA_HOME/sbin"
-	ln -sf "$DIR"/bin "$XDG_DATA_HOME"/sbin
+	ln -sfn "$DIR"/bin "$XDG_DATA_HOME"/sbin
 
 	if $WITH_FZF_GIT; then
 		optional "Installing fzf-git.sh" "$DIR"/setup/packages/fzf-git.sh

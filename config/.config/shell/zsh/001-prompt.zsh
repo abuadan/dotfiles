@@ -2,6 +2,8 @@
 
 if [[ $PROMPT = "starship" ]]; then
 	export STARSHIP_CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}/starship/starship.toml
+	# Hide the "command timed out" warnings starship prints when git_status is too slow (huge repos)
+	export STARSHIP_LOG=error
 	if [[ ! -d  "${XDG_CACHE_HOME:-$HOME/.cache}/.starship" ]]; then
 		mkdir -p "${XDG_CACHE_HOME:-$HOME/.cache}/.starship"
 	fi

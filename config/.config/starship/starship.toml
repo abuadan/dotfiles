@@ -3,14 +3,14 @@
 
 # Inserts a blank line between shell prompts
 add_newline = false
-command_timeout = 3000
+command_timeout = 1000
 
 format = """
 [░▒▓](bg:#030B16 fg:#7DF9AA)\
 $directory\
 [](fg:blue bg:yellow)\
 $git_branch\
-$git_status\
+${custom.gitstat}\
 $git_metrics\
 [](fg:yellow bg:cyan)\
 $time\
@@ -46,7 +46,7 @@ $character
 continuation_prompt = "[ ](blue)"
 
 [character]
-success_symbol = "[ ](bold green)"
+success_symbol = "[ ❯ ](bold green)"
 error_symbol = "[✘ ](italic red)"
 
 [directory]
@@ -69,18 +69,13 @@ symbol = "   "
 style = "bold italic fg:#000000 bg:yellow"
 format = '[ $symbol $branch ]($style)'
 
-[git_status]
-ahead = " $count "
-behind = " $count "
-deleted = " $count "
-diverged = "⇕⇡${ahead_count}⇣${behind_count}"
-stashed = "◃◈$count "
-modified = " $count "
-staged = " $count "
-renamed = " $count "
-untracked = " $count "
+# Fast git status (see gitstat.zsh); replaces the built-in git_status, which is slow in huge repos.
+[custom.gitstat]
+command = "$HOME/.config/starship/gitstat.zsh"
+when = true
+shell = ["/bin/zsh", "-f"]
 style = "bold italic fg:#000000 bg:yellow"
-format = '[$all_status$ahead_behind ]($style)'
+format = "[$output]($style)"
 
 [git_state]
 format = "[\\($state($progress_current of $progress_total)\\)]($style)"

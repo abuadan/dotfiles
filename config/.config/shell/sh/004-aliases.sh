@@ -28,7 +28,14 @@ alias psake='powershell -c Invoke-Psake'
 
 # default command flags
 alias ca=cat
-[[ -n "$(command -v bat)" ]] && alias cat=bat
+# ccat = the real, unaliased cat (defined before cat is replaced by bat).
+# Use it for piping/writing files, where bat's decorations would corrupt output.
+alias ccat='command cat'
+if [[ -n "$(command -v bat)" ]]; then
+	alias cat=bat
+	# bat with no decorations, colour or wrapping: safe for $(...) capture
+	alias plainbat='bat --style=plain --color=never --wrap=never'
+fi
 # GNU df only; BSD/macOS df has no -T/--total
 [[ "$OSTYPE" == linux* ]] && alias df="df -Tha --total"
 alias egrep='egrep --color=auto'
@@ -42,7 +49,12 @@ alias gs="git status -s"
 
 # source rc file for your shell
 [[ $SHELL =~ /bash$ ]] && alias src='source $HOME/.bashrc'
-[[ $SHELL =~ /zsh$ ]] && alias src='source $HOME/.config/zsh/.zshrc'
+# zsh: re-sourcing .zshrc isn't idempotent (zim, zsh-vi-mode and the prompt re-init
+# on top of themselves), so restart the shell in place instead.
+[[ $SHELL =~ /zsh$ ]] && alias src='exec zsh'
+
+# lls = the real, unaliased ls (defined before ls is replaced by eza below).
+alias lls='command ls'
 
 # if eza is installed use that for ls
 # Note: --git (per-file git status) is left off the defaults - it makes eza
